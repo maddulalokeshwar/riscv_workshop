@@ -1,48 +1,34 @@
-# Day 3 — TL-Verilog and Makerchip Workshop
+# Day 3 — Digital Logic with TL-Verilog and Makerchip
 
-This day focused on designing digital circuits using TL-Verilog in Makerchip. I practiced building calculators, adding sequential feedback, implementing counters, and using pipeline stages to organize computations.
+This lab focused on designing digital circuits using TL-Verilog in Makerchip. I explored combinational logic, sequential logic, calculators, counters, pipelining, and validity signals.
 
-## 1. Combinational Calculator
+## 1. Inverter
 
-The combinational calculator performs addition, subtraction, multiplication, and division on two 32-bit inputs. A 4:1 multiplexer selects the result using a 2-bit opcode.
+An inverter changes a binary input to its opposite value. The diagram shows the circuit structure, and the waveform shows the input and output behavior.
 
-The inputs use small random values from `$rand1[3:0]` and `$rand2[3:0]`. Division by zero is handled by returning zero.
+![Inverter Diagram](inverter_diagram.png)
 
-![Combinational Calculator](images/combinational_calculator.png)
+![Inverter Waveform](inverter_waveform.png)
 
-## 2. Sequential Calculator
+## 2. Addition of Two Vectors
 
-The sequential calculator remembers the previous result and uses it as the first input for the next calculation.
+This exercise demonstrates binary addition using vector signals in TL-Verilog.
 
-The expression `>>1$out` accesses the previous cycle's output. The reset signal initializes the output to zero.
+![Addition of Two Vectors](addition_of_2vectors.png)
 
-![Sequential Calculator](images/sequential_calculator.png)
+## 3. Multiplexer (MUX)
 
-## 3. Calculator and Counter in Pipeline
+A multiplexer selects an input based on a select signal. I explored how selection changes the output in the waveform.
 
-The calculator and counter are placed inside the `|calc` pipeline at stage `@1`.
+![Multiplexer](mux.png)
 
-The counter increments on each cycle and returns to zero when reset is asserted. This exercise helped me understand pipeline stages and temporal references in TL-Verilog.
+## 4. Combinational Calculator
 
-![Calculator and Counter](images/calculator_counter.png)
+The calculator supports addition, subtraction, multiplication, and division. A 2-bit opcode selects the result through a 4:1 MUX.
 
-## 4. Two-Cycle Calculator
+![Calculator Diagram](calculator_diagram.png)
 
-The two-cycle calculator performs a calculation every other cycle.
-
-The feedback reference changes to `>>2$out`, and a single-bit `$valid` signal identifies alternating calculation cycles. The multiplexer is placed in stage `@2`.
-
-![Two-Cycle Calculator](images/two_cycle_calculator.png)
-
-## 5. Waveform Analysis
-
-The Makerchip waveform helps verify the behavior of the calculator across clock cycles.
-
-I inspected the opcode, inputs, output, reset, and valid signals to understand operation selection and feedback timing.
-
-![Calculator Waveform](images/waveform.png)
-
-## Opcode Table
+![Calculator Waveform](calculator_waveform.png)
 
 | Opcode | Operation |
 |--------|-----------|
@@ -50,6 +36,74 @@ I inspected the opcode, inputs, output, reset, and valid signals to understand o
 | `01` | Subtraction |
 | `10` | Multiplication |
 | `11` | Division |
+
+## 5. Calculator with Reset and Feedback
+
+The sequential calculator uses the previous output as the next input. Reset clears the output to zero.
+
+The TL-Verilog expression `>>1$out` references the previous cycle's output.
+
+![Calculator with Reset](calculator_using_reset.png)
+
+![Calculator Reset Diagram](calculator_using_reset_diagram.png)
+
+## 6. Counter
+
+The counter increments on each clock cycle and returns to zero when reset is asserted.
+
+![Counter Diagram](counter_diagram.png)
+
+![Counter Waveform](counter_waveform.png)
+
+## 7. Fibonacci Sequence
+
+The Fibonacci circuit calculates each new value using the previous two values.
+
+The recurrence uses `>>1$num` and `>>2$num` to access earlier values.
+
+![Fibonacci Diagram](fibonacci_diagram.png)
+
+![Fibonacci Waveform](fibonacci_waveform.png)
+
+![Fibonacci Using Pipeline](fibonacci_using_pipeline.png)
+
+## 8. Pythagoras Theorem
+
+This exercise calculates the hypotenuse using the Pythagorean theorem.
+
+The circuit squares both inputs, adds the squares, and calculates the square root.
+
+![Pythagoras Theorem Waveform](pythagoras_theorem_waveform.png)
+
+## 9. Pythagoras Using Validity
+
+Validity signals identify which pipeline transactions contain meaningful results.
+
+This exercise demonstrates how validity can control computation across pipeline stages.
+
+![Pythagoras Validity Diagram](pythagoras_using_validity_diagram.png)
+
+![Pythagoras Validity Waveform](pythagoras_using_validity_waveform.png)
+
+## 10. Calculator Using Pipeline
+
+The calculator and counter are placed inside the `|calc` pipeline.
+
+The `@1` stage contains the calculator logic and the counter. Temporal references maintain feedback across cycles.
+
+![Calculator Pipeline Diagram](calculator_using_pipeline_diagram.png)
+
+![Calculator Pipeline Waveform](calculator_using_pipeline_waveform.png)
+
+## 11. Total Distance Calculation
+
+The total distance calculation extends the Pythagorean computation across multiple pipeline stages.
+
+The design uses validity signals to accumulate results and track meaningful transactions.
+
+![Total Distance Diagram](total_distance_calculation_diagram.png)
+
+![Total Distance Waveform](total_distance_calculation_waveform.png)
 
 ## Tools Used
 
@@ -60,15 +114,15 @@ I inspected the opcode, inputs, output, reset, and valid signals to understand o
 
 ## What I Learned
 
-- Design combinational and sequential circuits using TL-Verilog.
-- Implement a 4:1 multiplexer using a 2-bit opcode.
-- Handle division by zero.
-- Use `>>1` and `>>2` for feedback references.
+- Design combinational and sequential circuits.
+- Work with vector signals and multiplexers.
+- Implement arithmetic operations in TL-Verilog.
+- Use `>>1` and `>>2` for temporal references.
 - Define pipelines using `|calc`.
-- Organize computations using `@1` and `@2` stages.
-- Use reset and valid signals to control circuit behavior.
-- Inspect circuit diagrams and waveforms in Makerchip.
+- Organize logic into stages using `@1`, `@2`, and `@3`.
+- Use reset and validity signals.
+- Analyze circuit diagrams and waveforms in Makerchip.
 
 ---
 
-*This folder documents the Day 3 TL-Verilog labs using Makerchip screenshots.*
+*This folder contains Makerchip screenshots documenting the Day 3 digital logic labs.*
