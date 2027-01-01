@@ -8,9 +8,9 @@ The Program Counter keeps track of the address of the instruction to be executed
 
 The instruction memory interface uses the PC to generate the instruction address and retrieve the corresponding instruction.
 
-![Instruction Fetch Waveform](imp_fetch_waveform.webp)
+![Instruction Fetch Waveform](imp_fetch_waveform.png)
 
-![Instruction Fetch Diagram](imp_waveform_diagram.webp)
+![Instruction Fetch Diagram](imp_waveform_diagram.png)
 
 ## 2. RISC-V Processor Architecture
 
@@ -20,7 +20,7 @@ The processor is organized into pipeline stages, with the initial stages respons
 
 The implementation uses TL-Verilog pipeline markers such as `@0` and `@1` to organize the logic.
 
-![RISC-V Processor Architecture](mp_diagram.webp)
+![RISC-V Processor Architecture](mp_diagram.png)
 
 ## 3. Instruction Type Decode
 
@@ -36,7 +36,7 @@ The implementation identifies different RISC-V instruction formats, including:
 
 Instruction fields are extracted to determine the operation and prepare the required control signals for subsequent processing.
 
-![Instruction Type Decode](instruction_type_decode.webp)
+![Instruction Type Decode](instruction_type_decode.png)
 
 ## 4. RISC-V Processor Visualization
 
@@ -44,7 +44,7 @@ Makerchip provides a graphical representation of the processor architecture, sho
 
 The visualization helps understand how the processor components interact during execution.
 
-![RISC-V Processor Visualization](mp_visualization.webp)
+![RISC-V Processor Visualization](mp_visualization.png)
 
 ## 5. Processor Simulation and Waveform Analysis
 
@@ -54,7 +54,7 @@ Important signals such as the Program Counter, instruction memory address, instr
 
 This helps verify instruction fetching and understand the behavior of the processor pipeline.
 
-![RISC-V Processor Waveform](mp_waveform.webp)
+![RISC-V Processor Waveform](mp_waveform.png)
 
 ## Tools Used
 
