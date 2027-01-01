@@ -1,127 +1,218 @@
-# ASSESSMENT @2
-### DATE: 01/JAN/2027
+# 2-Stage Arithmetic Pipeline Using TL-Verilog
 
-## 1. tlv-2stage-arithmetic-pipeline for the mentioned conditions using my ROLL NUMBER
+### ASSESSMENT - 2
+### RISC-V MYTH Workshop
+### Student Roll Number: 24EG111A08
 
-# 2-Stage Arithmetic Pipeline (TL-Verilog / Makerchip)
+---
 
-## Overview
+## 1. Project Overview
 
-This project implements a 2-stage pipelined hardware design (`|calc`) in **TL-Verilog (TLV)** using the **Makerchip IDE**.
+This project implements a **2-Stage Arithmetic Pipeline** using TL-Verilog in the Makerchip IDE.
 
-The pipeline accepts input operands and performs the arithmetic expression:
+The design performs the arithmetic operation:
 
 \[
 Y = (A+B+C)\times D
 \]
 
-The design uses two pipeline stages, `@0` and `@1`, with validity propagation between stages.
+The input operands are derived from the last five digits of the student roll number, as specified in the assignment.
 
-## Specifications
+The design uses a two-stage pipeline to divide the arithmetic computation into separate clock stages, improving the organization of the datapath while accepting new input data every clock cycle.
 
-- **Student Roll Number:** `24EG111A08`
-- **Extracted Student ID:** `11108`
-- **Pipeline Name:** `|calc`
-- **Pipeline Depth:** 2 stages (`@0` and `@1`)
-- **Throughput:** 1 input set accepted per cycle when not in reset.
-- **Input Operands:** Derived from ID `11108`.
+## 2. Student ID-Based Operand Calculation
 
-### Input Operand Calculation
+**Roll Number:** `24EG111A08`
 
-Extracted digits:
+**Last five digits:** `11108`
 
-- d1 = 1
-- d2 = 1
-- d3 = 1
-- d4 = 0
-- d5 = 8
+The operand values are calculated as follows:
 
-Using the given operand formulas:
-
-- A = 10 × d1 + d2 = 10 × 1 + 1 = **11** (`0x0B`)
-- B = d3 = **1** (`0x01`)
-- C = 10 × d4 + d5 = 10 × 0 + 8 = **8** (`0x08`)
-- D = d1 + d2 + d3 + d4 + d5 = 1 + 1 + 1 + 0 + 8 = **11** (`0x0B`)
+| Operand | Calculation | Decimal | Hexadecimal |
+|:---:|:---|---:|:---:|
+| A | First two digits | 11 | 0x0B |
+| B | Third digit | 1 | 0x01 |
+| C | Fourth digit | 8 | 0x08 |
+| D | Sum of all five digits | 11 | 0x0B |
 
 ### Expected Arithmetic Result
 
 \[
-Z = A+B+C = 11+1+8 = 20
+Z=A+B+C
 \]
 
 \[
-Y = Z\times D = 20\times11 = 220
+Z=11+1+8=20
 \]
 
-**Final Result: 220 (0xDC)**
+\[
+Y=Z\times D
+\]
 
-## Pipeline Architecture
+\[
+Y=20\times11=\boxed{220}
+\]
 
-| Stage | Operation | Signals |
+**Expected output:** 220 (0xDC)
+
+---
+
+## 3. Pipeline Architecture
+
+The design consists of two pipeline stages.
+
+| Pipeline Stage | Operations | Description |
 |:---:|:---|:---|
-| **@0** | Load input operands and calculate intermediate sum | `$A[4:0]`, `$B[4:0]`, `$C[3:0]`, `$D[3:0]`, `$sum[5:0]`, `$valid_in` |
-| **@1** | Calculate final multiplication result and propagate validity | `$result[7:0]`, `$valid_out` |
+| `@0` | Input and Addition | Loads operands A, B, C and D, calculates the intermediate sum Z, and asserts `valid_in`. |
+| `@1` | Multiplication | Multiplies the registered intermediate sum Z by D to produce the final output Y. Propagates the validity signal. |
 
-### Pipeline Working
+### Stage 0: Input and Addition
 
-**Stage @0: Addition**
+The first stage performs the following operations:
 
-- Load operands A, B, C and D.
-- Calculate the intermediate sum: `$sum = A + B + C`.
-- Generate the input validity signal.
-
-**Stage @1: Multiplication**
-
-- Multiply the registered intermediate sum by the registered operand D.
-- Calculate `$result = $sum × $D`.
-- Propagate the input validity signal to the output.
-
-## 2. WAVEFORM OF tlv-2stage-arithmetic-pipeline
-
-The design was simulated successfully using the Makerchip waveform viewer.
-
-### Simulation Results
-
-| Signal | Stage | Decimal | Hexadecimal |
-|:---|:---:|---:|:---:|
-| `$A` | @0 | 11 | 0x0B |
-| `$B` | @0 | 1 | 0x01 |
-| `$C` | @0 | 8 | 0x08 |
-| `$D` | @0 | 11 | 0x0B |
-| `$sum` | @0 | 20 | 0x14 |
-| `$result` | @1 | **220** | **0xDC** |
-
-### Waveform Observations
-
-- Input operands are loaded correctly.
-- The intermediate sum is calculated as 20 (`0x14`).
-- The multiplication stage produces 220 (`0xDC`).
-- `$valid_out` becomes HIGH after the pipeline latency.
-- Simulation completion is controlled using `*cyc_cnt > 40`.
-- The simulation completes successfully with no compilation errors.
-
-**Screenshot:** `Wv_1.png`
-
-## 3. PIPELINE DIAGRAM OF tlv-2stage-arithmetic-pipeline
-
-The Makerchip NAV-TLV diagram illustrates the two pipeline stages and the signal flow between them.
-
-- Stage `@0` performs operand loading and addition.
-- Stage `@1` performs multiplication and validity propagation.
-- Pipeline registers maintain the intermediate values between stages.
-
-**Screenshot:** `diagram_1.png`
-
-## Conclusion
-
-The 2-stage arithmetic pipeline was successfully implemented and simulated using TL-Verilog in the Makerchip IDE.
-
-The design correctly calculates:
+- Loads the input operands.
+- Accepts input data every clock cycle.
+- Calculates the intermediate sum.
 
 \[
-\boxed{Y=(11+1+8)\times11=220}
+Z=A+B+C=11+1+8=20
 \]
 
-The waveform confirms the expected operand values, intermediate sum, final multiplication result, and validity propagation.
+### Stage 1: Multiplication
 
-**Simulation Status: PASSED**
+The second stage performs the multiplication using the registered intermediate result.
+
+\[
+Y=Z\times D
+\]
+
+\[
+Y=20\times11=220
+\]
+
+The validity signal is propagated from Stage 0 to Stage 1.
+
+\[
+valid\_out=valid\_in
+\]
+
+---
+
+## 4. RTL Implementation
+
+The design is implemented using **TL-Verilog (Transaction-Level Verilog)** in the Makerchip IDE.
+
+The implementation includes:
+
+- Two pipeline stages (`@0` and `@1`).
+- Operand assignment based on the student roll number.
+- Intermediate addition and final multiplication.
+- Validity propagation between pipeline stages.
+- Simulation completion and pass/fail conditions.
+
+---
+
+## 5. Simulation Results
+
+The design was simulated using the Makerchip IDE with the Verilator simulation environment.
+
+The simulation completed successfully.
+
+### Expected Signal Values
+
+| Signal | Pipeline Stage | Decimal | Hexadecimal |
+|:---|:---:|---:|:---:|
+| `$A` | `@0` | 11 | 0x0B |
+| `$B` | `@0` | 1 | 0x01 |
+| `$C` | `@0` | 8 | 0x08 |
+| `$D` | `@0` | 11 | 0x0B |
+| `$Z` | `@0` | 20 | 0x14 |
+| `$Y` | `@1` | **220** | **0xDC** |
+| `$valid_in` | `@0` | 1 | 0x1 |
+| `$valid_out` | `@1` | 1 | 0x1 |
+
+### Simulation Status
+
+**Simulation: PASSED**
+
+The waveform confirms that the intermediate addition and final multiplication produce the expected values, with validity propagated through the pipeline.
+
+---
+
+## 6. Waveform Analysis
+
+The Makerchip waveform viewer is used to verify the operation of the two-stage arithmetic pipeline.
+
+The important signals observed include:
+
+- Input operands: `$A`, `$B`, `$C`, `$D`
+- Intermediate result: `$Z`
+- Final output: `$Y`
+- Input validity: `$valid_in`
+- Output validity: `$valid_out`
+
+The waveform demonstrates the propagation of data through the pipeline and the corresponding validity signal.
+
+![Simulation Waveform](./waveform.png)
+
+---
+
+## 7. Pipeline Diagram
+
+The Makerchip diagram viewer illustrates the pipeline structure and the movement of signals between the two stages.
+
+The diagram shows:
+
+- Input operand connections.
+- Addition logic in Stage `@0`.
+- Pipeline registers between stages.
+- Multiplication logic in Stage `@1`.
+- Validity signal propagation.
+
+![Pipeline Diagram](./diagram.png)
+
+---
+
+## 8. Makerchip Simulation
+
+The complete design was compiled and simulated using the Makerchip IDE.
+
+The simulation was successfully completed using Verilator.
+
+![Makerchip Simulation](./code.png)
+
+---
+
+## 9. Tools and Technologies Used
+
+| Tool | Purpose |
+|:---|:---|
+| TL-Verilog | Hardware design implementation |
+| Makerchip IDE | Design, visualization and simulation |
+| SandPiper | TL-Verilog preprocessing |
+| Verilator | Compilation and simulation |
+| GitHub | Source code and project documentation |
+
+---
+
+## 10. Conclusion
+
+The 2-stage arithmetic pipeline was successfully implemented using TL-Verilog.
+
+The design performs the specified arithmetic operation:
+
+\[
+Y=(11+1+8)\times11=220
+\]
+
+The simulation verifies the expected output of **220 (0xDC)** and demonstrates the propagation of valid data through both pipeline stages.
+
+This assignment provides practical experience in pipelined hardware design, datapath implementation, signal propagation, and functional verification using the Makerchip environment.
+
+---
+
+**Repository:** [RISC-V Workshop](https://github.com/maddulalokeshwar/riscv_workshop)
+
+**Assignment:** Week 2 - Assignment 2
+
+**Student Roll Number:** 24EG111A08
