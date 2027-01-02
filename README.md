@@ -1,4 +1,4 @@
-# RISC-V Workshop 🚀
+# RISC-V Workshop 
 
 A hands-on learning journey into **RISC-V processor architecture, digital design, computer organization, and hardware development**.
 
@@ -8,7 +8,7 @@ The goal is to understand processor design from the fundamentals of programming 
 
 ---
 
-## 📚 Workshop Progress
+##  Workshop Progress
 
 ### Week 1 — C Programming and RISC-V Basics
 
@@ -23,7 +23,7 @@ Topics covered:
 - Program output inspection and debugging.
 - Git and GitHub workflow.
 
-📂 [Explore Week 1](Week_1/)
+ [Explore Week 1](Week_1/)
 
 ### Week 2 — Digital Logic and RISC-V Processor Design
 
@@ -48,13 +48,13 @@ Worked with digital circuits and began developing a RISC-V processor using TL-Ve
 - Processor architecture and pipeline stages.
 - Makerchip visualization and waveform analysis.
 
-📂 [Explore Week 2](Week_2/)
+ [Explore Week 2](Week_2/)
 
-📂 [Explore Day 4 & 5](Week_2/Day-4%265/)
+ [Explore Day 4 & 5](Week_2/Day-4%265/)
 
 ---
 
-## 🛠️ Tools and Technologies
+##  Tools and Technologies
 
 | Tool / Technology | Application |
 |---|---|
@@ -67,7 +67,7 @@ Worked with digital circuits and began developing a RISC-V processor using TL-Ve
 
 ---
 
-## 🎯 Key Learning Outcomes
+##  Key Learning Outcomes
 
 - Understand the fundamentals of RISC-V architecture.
 - Develop and execute RISC-V programs.
@@ -80,7 +80,7 @@ Worked with digital circuits and began developing a RISC-V processor using TL-Ve
 
 ---
 
-## 📁 Repository Structure
+##  Repository Structure
 
 ```text
 riscv_workshop/
